@@ -1,0 +1,53 @@
+CREATE DATABASE ECOMMERCE;
+USE ECOMMERCE;
+show tables;
+describe ecommerce_data;
+select * from ecommerce_data;
+set sql_safe_updates=0;
+
+UPDATE ecommerce_data
+SET product_name = TRIM(product_name);
+SELECT * 
+FROM ecommerce_data
+WHERE category IS NULL;
+select count(*) from ecommerce_data where category is null;
+UPDATE ecommerce_data
+SET category = 'Unknown'
+WHERE category ='';
+UPDATE ecommerce_data
+SET region = 'Unknown'
+WHERE region='';
+select * from ecommerce_data;
+update ecommerce_data set discount_percent='1' where discount_percent='unknown';
+update ecommerce_data set city ='unknown' where city='';
+update ecommerce_data set payment_mode='unknown' where payment_mode='';
+update ecommerce_data set quantity='1' where quantity='unknown';
+update ecommerce_data set price='unknown' where price='';
+UPDATE ecommerce_data
+SET order_date =
+CASE
+    -- Format: MM-DD-YYYY (09-16-2024)
+    WHEN order_date LIKE '__-__-____'
+        THEN STR_TO_DATE(order_date, '%m-%d-%Y')
+
+    -- Format: DD/MM/YYYY (16/09/2024)
+    WHEN order_date LIKE '__/__/____'
+        THEN STR_TO_DATE(order_date, '%d/%m/%Y')
+
+    -- Format: YYYY/MM/DD (2024/09/16)
+    WHEN order_date LIKE '____/__/__'
+        THEN STR_TO_DATE(order_date, '%Y/%m/%d')
+
+    -- Format: YYYY-MM-DD (already correct)
+    WHEN order_date LIKE '____-__-__'
+        THEN STR_TO_DATE(order_date, '%Y-%m-%d')
+
+    ELSE NULL
+END;
+ALTER TABLE ecommerce_data
+MODIFY quantity int;
+describe ecommerce_data;
+select distinct(product_name) from ecommerce_data;
+select distinct category from ecommerce_data;
+select count(*) from ecommerce_data where region=''; 
+select * from ecommerce_data;
